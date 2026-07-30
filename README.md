@@ -36,6 +36,12 @@ python train.py --agent dqn   # trains, dumps a plot to runs/
 
 greedy is a genuinely strong baseline, that surprised me a bit. dqn edges it on throughput but only after a lot of episodes and it's fragile to the reward shaping. suspect the win is mostly in the breakdown handling, greedy keeps sending trucks to a queue behind a slow shovel.
 
+## evaluating it
+
+`agents/evaluate.py` + `notebooks/rl_eval.ipynb`. runs each policy over 50 seeds so it's a distribution not one lucky episode, on a healthy fleet and a stressed one (shovels break 3x as often).
+
+short version of what came out: on a healthy fleet dqn and greedy basically overlap, shortest-queue is hard to beat when nothing's going wrong. dqn only pulls ahead on the stressed fleet, greedy keeps feeding trucks behind a downed shovel and drops harder. so the honest headline is "RL helps under disruption and does nothing for you otherwise", not "RL beats the baseline". worth knowing before you'd put it near a real operation.
+
 ## todo / thoughts
 
 - the breakdown model is too simple, poisson with a fixed rate. real failures cluster
